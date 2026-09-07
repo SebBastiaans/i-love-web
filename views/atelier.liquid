@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Seb</title>
+    <link rel="stylesheet" href="/static/atelier/atelier.css">
+    <script src="/static/atelier/atelier.js" defer></script>
+</head>
+<body>
+    <img src="/static/atelier/pics/schoolfotoYN.png" alt="likkleBoi">
+    <h1>Welcome to my garden</h1>
+
+    <nav>
+        <a href="#atelier">ATELIER</a>
+        <a href="#journal">JOURNAL</a>
+    </nav>
+
+    <main>
+        <section class="atelier" id="atelier">
+            <h2>ATELIER</h2>
+            <p>Stuff that I've worked on in my first year of Front-end development &amp; design studies</p>
+
+            <ul>
+                {% for project in projects %}
+                <li>
+                    <a href="{{ project.url }}">
+                        <img src="/static/atelier/{{ project.img }}" alt="">
+                        <span class="desc">{{ project.desc }}</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="journal" id="journal">
+            <h2>JOURNAL</h2>
+
+            {% for semester in journal %}
+            <h3>{{ semester.title }}</h3>
+
+            {% for sprint in semester.sprints %}
+            <details>
+                <summary>Sprint {{ sprint.number }}</summary>
+
+                {% for week in sprint.weeks %}
+                <h4>week {{ week.number }}</h4>
+
+                {% for entry in week.entries %}
+                <ul>
+                    {% if entry.date %}
+                    <li><time>{{ entry.date }}</time></li>
+                    {% endif %}
+                    {% for note in entry.notes %}
+                    <li><p>{{ note }}</p></li>
+                    {% endfor %}
+                </ul>
+                {% endfor %}
+
+                {% endfor %}
+            </details>
+            {% endfor %}
+
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

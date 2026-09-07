@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://github.com/SebBastiaans/fix-the-flow-interactive-website",
+    "img": "pics/fix-the-flow.png",
+    "desc": "Milledoni - Designing and building a interactive website."
+  },
+  {
+    "url": "https://github.com/SebBastiaans/the-startup-responsive-interactive-website",
+    "img": "pics/the-startup-responsive.png",
+    "desc": "270 Degrees - Designing and building a responsive website for a startup."
+  },
+  {
+    "url": "https://github.com/SebBastiaans/connect-your-tribe-profile-card",
+    "img": "pics/profile-card.png",
+    "desc": "School - Making a profile card with NodeJS and a REST API"
+  },
+  {
+    "url": "http://github.com/SebBastiaans/connect-your-tribe-squad-page",
+    "img": "pics/team-squad-page.png",
+    "desc": "School - Making a team overwiew with a team using NodeJS and REST API"
+  },
+  {
+    "url": "https://github.com/SebBastiaans/user-experience-enhanced-website",
+    "img": "pics/user-exp-enh.png",
+    "desc": "Bloemenveld Frankendael - Personal first data driven and UX enhanced website made with Liquid, NodeJS and API's."
+  },
+  {
+    "url": "https://github.com/GijsNagtegaal/pleasurable-ui",
+    "img": "pics/pleasurable-ui.png",
+    "desc": "Bloemenveld Frankendael - Working in a team with branches and pull requests."
+  },
+  {
+    "url": "https://github.com/SebBastiaans/proof-of-concept",
+    "img": "pics/proof-of-concept.png",
+    "desc": "Q42 and Teylers museum - End of first year project, everything coming together: data-driven, UI and UX progressively enhanced."
+  }
+]

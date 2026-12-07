@@ -13,6 +13,12 @@ body{
     initial-value: 0deg;
 }
 
+@property --bg{
+    syntax: '<color>';
+    inherits: false;
+    initial-value: white;
+}
+
 @keyframes --rotate-list{
     from{
         transform: rotateZ(0deg);
@@ -52,7 +58,9 @@ body{
     li{
         /* hoek per item: 360° gedeeld door het aantal items */
         --angle: calc((sibling-index() - 1) * 360deg / sibling-count());
-
+        /* willekeurige lichtheid en kleurtoon per item (--bg is geregistreerd met @property,
+           dus background en contrast-color krijgen dezelfde kleur) */
+        --bg: oklch(random(35%, 90%) 0.15 random(0deg, 360deg));
         /* random() wordt nog niet overal ondersteund: daar blijft de nette verdeling hierboven staan */
         @supports (rotate: random(0deg, 360deg)){
             /* willekeurige hoek per item (--angle is geregistreerd met @property,
@@ -73,10 +81,18 @@ body{
         height: fit-content;
         padding: 1rem;
 
+        background: var(--bg);
+        color: contrast-color(var(--bg));
+
         a{
             text-decoration: none;
-            color: black;
+            color: inherit; /* neemt de contrast-color van het li over */
         }
     }
 
+}
+
+* {
+    scrollbar-width: 10px;
+    scrollbar-color: #3d1aff transparent; /* thumb, track */
 }

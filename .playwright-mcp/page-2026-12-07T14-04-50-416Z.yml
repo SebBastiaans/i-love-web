@@ -1,0 +1,25 @@
+- list [ref=e2]:
+  - listitem [ref=e3]:
+    - link "ATELIER" [ref=e4] [cursor=pointer]:
+      - /url: atelier/atelier.html
+  - listitem [ref=e5]:
+    - link "UX" [ref=e6] [cursor=pointer]:
+      - /url: ux.html
+  - listitem [ref=e7]:
+    - link "The-web-you-want" [ref=e8] [cursor=pointer]:
+      - /url: the-web-you-want/twyw.html
+  - listitem [ref=e9]:
+    - link "forms" [ref=e10] [cursor=pointer]:
+      - /url: form/form-types-and-attributes.html
+  - listitem [ref=e11]:
+    - link "inputs" [ref=e12] [cursor=pointer]:
+      - /url: inputs/inputs.html
+  - listitem [ref=e13]:
+    - link "typografie" [ref=e14] [cursor=pointer]:
+      - /url: typorgrafie/typografie.html
+  - listitem [ref=e15]:
+    - link "font" [ref=e16] [cursor=pointer]:
+      - /url: font/font.html
+  - listitem [ref=e17]:
+    - link:
+      - /url: view-transition.html

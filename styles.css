@@ -7,6 +7,12 @@ body{
     width: 200vh;
 }
 
+@property --angle{
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
 @keyframes --rotate-list{
     from{
         transform: rotateZ(0deg);
@@ -25,7 +31,7 @@ body{
     }
 }
 
-ul{
+.garden-items{
     padding: 0;
     border: 1px rgb(255, 0, 0) solid;
     border-radius: 50%;
@@ -33,19 +39,38 @@ ul{
     width: 50vw;
     position: fixed;
     left: 50%;
-    transform: translateX(-50%);
+    top: 50%;
+    translate: -50% -50%;
+    margin: 0;
 
-    display: flex;
+    --radius: 25vw; /* halve breedte van de cirkel */
 
     animation-name: --rotate-list;
     animation-timeline: scroll(inline);
     transform-origin: center;
 
     li{
+        /* hoek per item: 360° gedeeld door het aantal items */
+        --angle: calc((sibling-index() - 1) * 360deg / sibling-count());
+
+        /* random() wordt nog niet overal ondersteund: daar blijft de nette verdeling hierboven staan */
+        @supports (rotate: random(0deg, 360deg)){
+            /* willekeurige hoek per item (--angle is geregistreerd met @property,
+               dus random() wordt één keer per item uitgerekend) */
+            --angle: random(0deg, 360deg);
+        }
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+
         list-style: none;
         border: 1px black solid;
         border-radius: 20px;
         width: fit-content;
+        height: fit-content;
         padding: 1rem;
 
         a{
